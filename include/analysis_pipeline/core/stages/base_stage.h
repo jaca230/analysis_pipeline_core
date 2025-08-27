@@ -5,7 +5,7 @@
 #include <string>
 #include <memory>
 #include <nlohmann/json.hpp>
-#include "analysis_pipeline/core/data/pipeline_data_product_manager.h"  // include manager
+#include "analysis_pipeline/core/data/pipeline_data_product_manager.h"
 
 class BaseStage : public TObject {
 public:
@@ -16,22 +16,26 @@ public:
     void Init(const nlohmann::json& parameters,
               PipelineDataProductManager* dataProductManager);
 
-    virtual void Process() = 0;
+    // Public wrapper for execution
+    void Run();
+
     virtual std::string Name() const = 0;
 
 protected:
+    // Derived classes implement this instead of Process()
+    virtual void Process() = 0;
+
+    // Optional per-stage initialization
     virtual void OnInit() {}
 
-    // Instead of direct map access, expose manager pointer to derived classes if needed
-    PipelineDataProductManager* getDataProductManager() const { return dataProductManager_; }
+    PipelineDataProductManager* getDataProductManager() const;
 
     nlohmann::json parameters_;
 
 private:
-    // Pointer to shared manager (owned by Pipeline)
     PipelineDataProductManager* dataProductManager_ = nullptr;
 
-    ClassDef(BaseStage, 2)  // Increment version due to interface change
+    ClassDef(BaseStage, 3)  // increment version due to interface change
 };
 
 #endif // ANALYSIS_PIPELINE_STAGES_BASESTAGE_H
