@@ -4,6 +4,8 @@
 #include <thread>
 #include <iomanip>  // for put_time
 #include <ctime>    // for std::localtime
+#include <sstream>  // for std::stringstream
+
 
 ClassImp(DummyStage)
 
